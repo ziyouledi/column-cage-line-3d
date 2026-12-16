@@ -217,10 +217,10 @@ const PARTS=[
  ['W3',0,'气动支撑','内层斜撑下方的气缸支撑：伸长时斜撑变平，末端到远端喂料架上方；缩短时斜撑变陡，末端到近端喂料架上方（手册 p.21 照片；分料作用为推测）','Pneumatic strut','Cylinder under the inner brace: extended, the brace flattens and its tip reaches over the far rack; shortened, the brace steepens and its tip sits over the near rack (brochure p.21 photo; distributing role inferred)',.5],
  ['124',0,'喂料机底座','带横向导轨的落地底座，两组喂料架沿导轨横移','Feeder base frame','Floor frame with cross rails on which both feeder racks traverse',.06],
  ['121',0,'喂料架','两组，高度固定，一直延伸到绑扎工位入口；接料后只横移，对准笼的两个面','Feeder racks','Two racks at a fixed height that run right up to the tie-station entrance; after taking a bar they only traverse, to line up with each face of the cage',.38],
- ['122',0,'驱动滚轮','喂料架上的电机滚轮，沿长度方向推出纵筋；纵筋尾端离开喂料架后由导向滚轮 311 接力','Drive rollers','Motor rollers on the racks push each bar out lengthwise; once its tail leaves the rack the guide rollers 311 take over',.6],
+ ['122',0,'驱动滚轮','喂料架上的电机滚轮，沿长度方向推出纵筋；纵筋尾端离开喂料架后由导向滚轮 23 接力','Drive rollers','Motor rollers on the racks push each bar out lengthwise; once its tail leaves the rack the guide rollers 23 take over',.6],
  ['21',1,'电焊组件','焊台 + C 形点焊机，滑动焊头把 3 个 C 形拉钩点焊到外箍上，成为组合箍','Welding unit','Welding table + C-frame spot welder; the sliding head welds 3 C-links onto the outer link to make a combined hoop',.3],
  ['22',1,'转运机器人','六轴机器人：外箍上焊台 → C 形拉钩上焊台 → 成品组合箍放入料仓','Transfer robot','Six-axis robot: outer link onto the table → C-links onto the table → finished combined hoop into the bin',.5],
- ['23',1,'箍筋料仓','外箍、C 形拉钩、组合箍成品三类料仓；成品送往箍筋盒 323','Hoop bins','Bins for outer links, C-links and finished combined hoops; finished hoops go to hoop box 323 at the hoop-loading station',.5],
+ ['23',1,'箍筋料仓','外箍、C 形拉钩、组合箍成品三类料仓；成品送往箍筋盒 20','Hoop bins','Bins for outer links, C-links and finished combined hoops; finished hoops go to hoop box 20 at the hoop-loading station',.5],
  ['W1',1,'安全围栏','机器人工作站围栏（WeiBuild 手册 p.19），朝生产线一侧开口','Safety fence','Robot-cell fence (WeiBuild brochure p.19), open on the side facing the line',.5],
  ['W2',2,'梳齿托架','可搬运的托架，梳齿按箍筋间距把组合箍竖直排成一列（手册 p.19「Hoops loading」）','Comb pallet','Movable pallet whose comb stands the combined hoops upright in a row at link spacing (brochure p.19, “Hoops loading”)',.5],
  ['W4',2,'横移托架台','位于门架这一跨，横跨地轨：托架在侧位装箍，装满后横移到地轨上方由小车托起；小车从两组支座之间穿过（推测）','Transfer stand','In the gantry bay, across the floor rail: the pallet is loaded at the side position, then slides over the rail for the shuttle to lift; the shuttle passes between the supports (inferred)',0.5],
@@ -238,12 +238,12 @@ const PARTS=[
  ['333',3,'滑移机构','两端 U 形横梁沿立柱升降：接箍后逐层升降钢筋笼，使正在穿筋的一层对准喂料架','Slide mechanism','U cross-beams at both ends move the cage up or down, layer by layer, so the layer being threaded lines up with the feeder racks',.98],
  ['334',3,'导向机构','两侧水平梯形框架，侧向固定槽沿其内外移动','Guide mechanism','Horizontal ladder frames on both sides guiding the side clamps in and out',.72],
  ['343',3,'侧向固定槽','梳齿条，绑扎时从两侧夹住钢筋笼','Side clamp','Comb bars that clamp the cage from both sides during tying',.3],
- ['344',3,'绑扎枪支架','两侧纵向框架，沿立柱随笼升降，承载 334 和 343','Tying-gun carrier','Longitudinal frames on both sides that move up and down with the cage, carrying 334 and 343',0.92],
+ ['344',3,'绑扎枪支架','两侧纵向框架，沿立柱随笼升降，承载 27 和 28','Tying-gun carrier','Longitudinal frames on both sides that move up and down with the cage, carrying 27 and 28',0.92],
  ['341',3,'绑扎小车','顶部红色龙门导轨上的小车，按约 0.5 m 间距布置、每侧至少 4 台（笼越长台数越多），沿笼长进给；竖向伸缩杆下降到正在绑扎的一层（手册 p.21 照片）','Tying carriage','Carriages on the red overhead gantry rails, spaced about 0.5 m apart with at least four per side (more for longer cages), feeding along the cage; each lowers a vertical telescopic mast to the layer being tied (brochure p.21 photo)',0.85],
  ['342',3,'自动绑扎枪','伸缩杆下端的横向枪臂伸入笼内，在每个交叉点绑扎（也可换成焊枪）','Automatic tying gun','A gun arm at the foot of the mast reaches into the cage and ties each crossing (a welding gun can be fitted instead)',0.5],
  ['cage',3,'柱钢筋笼（产品）','18 根 H25 纵筋 + 每层 1 个外箍和 3 个 C 形拉钩，立式绑扎','Column cage (product)','18 H25 bars + 1 outer link and 3 C-links per level, tied upright',.5]
 ].map(([id,st,name,desc,en,ed,ax])=>({id,st,name,desc,en,ed,ax}));
-const PI=Object.fromEntries(PARTS.map(p=>[p.id,p]));
+const PI=Object.fromEntries(PARTS.map(p=>[p.id,p]));const DN={'111':'1','112':'2','113':'3','123':'4','W3':'5','124':'6','121':'7','122':'8','21':'9','22':'10','23':'11','W1':'12','W2':'13','W4':'14','41':'15','42':'16','43':'17','321':'18','322':'19','323':'20','35':'21','312':'22','311':'23','313':'24','332':'25','333':'26','334':'27','343':'28','344':'29','341':'30','342':'31'},dn=id=>DN[id]||id;
 const pn=p=>tr(p.name,p.en),pd=p=>tr(p.desc,p.ed),cageLbl=()=>tr('笼','Cage');
 const BOXG=new THREE.BoxGeometry(1,1,1),V=(x,y,z)=>new THREE.Vector3(x,y,z);
 let CP=null;const tagP=o=>{if(CP){o.userData.part=CP;G.objs[CP].push(o)}return o};
@@ -557,7 +557,7 @@ const XM={xray:new THREE.MeshBasicMaterial({color:0x8a9099,transparent:true,opac
 const HL=new Map();const hl=m=>{if(!HL.has(m)){const c=m.clone();c.emissive=new THREE.Color(0xff7a00);c.emissiveIntensity=0.35;HL.set(m,c)}return HL.get(m)};
 function applyIso(){if(!root)return;root.traverse(o=>{if(!o.isMesh)return;const m0=o.userData.m0||(o.userData.m0=o.material);
   o.material=!iso?m0:o.userData.part===iso?hl(m0):XM[isoMode];if(o.userData.cs===undefined)o.userData.cs=o.castShadow;o.castShadow=o.userData.cs&&o.material!==XM.hide&&o.material!==XM.xray});
-  const p=iso&&PI[iso];$('isobar').hidden=!p;if(p)$('isoname').textContent=`${p.id==='cage'?'':p.id+' '}${pn(p)}`;
+  const p=iso&&PI[iso];$('isobar').hidden=!p;if(p)$('isoname').textContent=`${p.id==='cage'?'':dn(p.id)+' '}${pn(p)}`;
   document.querySelectorAll('#isobar [data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===isoMode));drawInfo()}
 const B3=new THREE.Box3(),B4=new THREE.Box3();
 function partBox(id){B3.makeEmpty();for(const o of G.objs[id]){if(o.isInstancedMesh)continue;B4.setFromObject(o);B3.union(B4)}
@@ -633,8 +633,8 @@ function exHL(){exParts.forEach(e=>{e.g.visible=!exOn||e.p.id===exOn;e.g.childre
   if(exOn){const e=exParts.find(q=>q.p.id===exOn);exFitTo(boxOf(e.g,new THREE.Box3()))}else exFit();exUI()}
 function exUI(){const T=exTabs();$('extabs').innerHTML=T.map((t,i)=>`<button role="tab" aria-selected="${i===exSt}" data-x="${i}">${t}</button>`).join('');
   const nm=p=>tr(p.name,p.en),ds=p=>tr(p.desc,p.ed);
-  exlab.innerHTML=exParts.map(e=>`<button class="xl${e.p.id===exOn?' on':''}" data-p="${e.p.id}"><b>${e.p.id.length<=4&&/\d|W/.test(e.p.id)?e.p.id:''}</b>${nm(e.p)}</button>`).join('');
-  $('exlist').innerHTML=`<h3>${T[exSt]}</h3><p class="small mut" style="margin:0 0 6px">${tr('点击构件（模型、标签或列表）将其隔离显示；再点一次、点空白处或按 Esc 退出隔离','Click a component (the model, its label or the list) to isolate it; click it again, click empty space or press Esc to exit')}</p><div class="pl">${exParts.map(e=>`<button class="pi${e.p.id===exOn?' on':''}" data-p="${e.p.id}"><b>${/\d|W/.test(e.p.id)&&e.p.id.length<=4?e.p.id:'·'}</b><span>${nm(e.p)}<small>${ds(e.p)}</small></span></button>`).join('')}</div>`}
+  exlab.innerHTML=exParts.map(e=>`<button class="xl${e.p.id===exOn?' on':''}" data-p="${e.p.id}"><b>${e.p.id.length<=4&&/\d|W/.test(e.p.id)?dn(e.p.id):''}</b>${nm(e.p)}</button>`).join('');
+  $('exlist').innerHTML=`<h3>${T[exSt]}</h3><p class="small mut" style="margin:0 0 6px">${tr('点击构件（模型、标签或列表）将其隔离显示；再点一次、点空白处或按 Esc 退出隔离','Click a component (the model, its label or the list) to isolate it; click it again, click empty space or press Esc to exit')}</p><div class="pl">${exParts.map(e=>`<button class="pi${e.p.id===exOn?' on':''}" data-p="${e.p.id}"><b>${/\d|W/.test(e.p.id)&&e.p.id.length<=4?dn(e.p.id):'·'}</b><span>${nm(e.p)}<small>${ds(e.p)}</small></span></button>`).join('')}</div>`}
 const exPick=e=>{const b=e.target.closest('[data-p]');if(!b)return;exOn=exOn===b.dataset.p?null:b.dataset.p;exHL()};
 exlab.addEventListener('click',exPick);
 {const rc=new THREE.Raycaster(),pv=new THREE.Vector2();let d0=null;ER.domElement.addEventListener('pointerdown',e=>{d0=[e.clientX,e.clientY]});
