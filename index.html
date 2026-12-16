@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Automated Column-Cage Production Line · 3D Model</title>
-<meta name="claude:search" content="Interactive three.js model of an automated column rebar-cage production line for the PC-K1F panel, adapted from WeiBuild's Automatic Column Assembly Line and patent CN117206437A. Four stations (straight bar loading, hoop pre-assembly, hoop loading, tying) run an animated production cycle in which hoop loading for the next cage happens in parallel with tying; each station also has a rotatable exploded view with named components. English and Chinese tabs.">
+<meta name="claude:search" content="Interactive three.js model of an automated column rebar-cage production line for the PC-K1F panel, adapted from WeiBuild's Automatic Column Assembly Line. Four stations (straight bar loading, hoop pre-assembly, hoop loading, tying) run an animated production cycle in which hoop loading for the next cage happens in parallel with tying; each station also has a rotatable exploded view with named components. English and Chinese tabs.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=Noto+Sans+SC:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 /*
 VOICE: 工程概念评审——冷静、准确，像一张会动的总装图。
-IDEA: 专利附图图1 变成可旋转的车间总装模型，钢筋笼是主角。
-PICTURE: 全宽 3D 生产线，四个工位编号直接标在模型上。
+IDEA: 生产线变成可旋转的车间总装模型，钢筋笼是主角。
+PICTURE: 全宽 3D 生产线，四个工位名称直接标在模型上。
 COLOUR and TYPE: 混凝土白底、石墨机架、安全黄运动件、锈红钢筋；IBM Plex + 思源黑体。
 LAYOUT: 标题→大模型（控件压在底边）→工位说明→任务拆分→构件对照表。
 */
@@ -165,14 +165,14 @@ const $=id=>document.getElementById(id);
 let LANG='en';const tr=(z,e)=>LANG==='en'?e:z;let onLang=()=>{};
 const D={
  h1:['柱钢筋笼自动化生产线：交互式 3D 模型','Automated column-cage production line: interactive 3D model'],
- intro:['面向 PC-K1F 墙板 3A 柱钢筋笼的四工位生产线，依据 WeiBuild（蔚建）柱自动组装线（产品手册第 19–21 页）及其专利 CN117206437A 改编：S1 纵筋上料 → S2 箍筋预组装 → S3 箍筋上料 → S4 绑扎。S3 与 S4 并行：S4 绑扎当前这根笼时，S3 已在为下一根笼装箍。设备尺寸随笼长、截面和箍筋间距变化。拖动旋转、滚轮缩放，点击工位名聚焦该工位；各工位的构件见下方爆炸图。','A four-station line for the 3A column cage of the PC-K1F panel, adapted from WeiBuild’s Automatic Column Assembly Line (product brochure pp.19–21) and its patent CN117206437A: S1 straight bar loading → S2 hoop pre-assembly → S3 hoop loading → S4 tying. S3 and S4 work in parallel: while S4 ties the current cage, S3 is already loading the hoops for the next one. Equipment sizes follow the cage length, section and link spacing. Drag to rotate, scroll to zoom and click a station name to focus on it; each station’s components are shown in the exploded views below.'],
+ intro:['面向 PC-K1F 墙板 3A 柱钢筋笼的四工位生产线，参考 WeiBuild（蔚建）柱自动组装线（产品手册第 19–21 页）改编：纵筋上料 → 箍筋预组装 → 箍筋上料 → 绑扎。箍筋上料与绑扎并行：绑扎工位绑扎当前这根笼时，箍筋上料工位已在为下一根笼装箍。设备尺寸随笼长、截面和箍筋间距变化。拖动旋转、滚轮缩放，点击工位名聚焦该工位；各工位的构件见下方爆炸图。','A four-station line for the 3A column cage of the PC-K1F panel, adapted from WeiBuild’s Automatic Column Assembly Line (product brochure pp.19–21): straight bar loading → hoop pre-assembly → hoop loading → tying. Hoop loading and tying work in parallel: while the tie station ties the current cage, the hoop-loading station is already loading the hoops for the next one. Equipment sizes follow the cage length, section and link spacing. Drag to rotate, scroll to zoom and click a station name to focus on it; each station’s components are shown in the exploded views below.'],
  iso:['隔离：','Isolated: '],xray:['X 光','X-ray'],gray:['灰色','Grey'],hide:['隐藏','Hide'],isox:['退出隔离','Exit isolation'],
  next:['下一步','Next step'],loading:['正在加载模型…','Loading model…'],preset:['产品','Product'],prodname:['3A 柱钢筋笼：H25 纵筋 + H8 外箍 + C 形拉钩','3A column cage: H25 main bars + H8 outer links + C-links'],len:['笼长 L','Cage length L'],sp:['箍筋间距','Link spacing'],spd:['动画速度','Animation speed'],
- foot:['截面和钢筋数量按 PC-K1F 图纸（Section 2）读取，为估计值；设备为示意尺度。带数字编号的构件沿用专利 CN117206437A 图 1–12 的图注编号，W 开头的构件取自 WeiBuild 产品手册。','Section sizes and bar counts are read from the PC-K1F drawings (Section 2) and are estimates; equipment is drawn at indicative scale. Numbered components keep the reference numerals of patent CN117206437A (Figs 1–12); components marked W are taken from the WeiBuild brochure.'],
+ foot:['截面和钢筋数量按 PC-K1F 图纸（Section 2）读取，为估计值；设备为示意尺度。W 开头的构件取自 WeiBuild 产品手册。','Section sizes and bar counts are read from the PC-K1F drawings (Section 2) and are estimates; equipment is drawn at indicative scale. Components marked W are taken from the WeiBuild brochure.'],
  h2ex:['工位爆炸图','Station exploded views'],
  exintro:['每个工位的构件沿装配方向拆开显示。拖动旋转、滚轮缩放，用滑块调节拆开程度；点击构件名称可高亮该构件。','Each station’s components pulled apart along their assembly directions. Drag to rotate, scroll to zoom, and use the slider to set how far the parts separate; click a component name to highlight it.'],
  exk:['分解程度','Explode'],exreset:['复位视角','Reset view'],
- src:['资料来源：WeiBuild Intelligent Rebar Production System（第 19–22 页：柱自动组装线、现场照片、柱组装示意）；专利 CN117206437A《钢筋笼自动化生产线》；Combination 1 PC-K1F Mesh Segregation（构件 3）。标注“推测”的动作为根据资料推断。','Sources: WeiBuild Intelligent Rebar Production System (pp.19–22: Automatic Column Assembly Line, site photos, column assembly schematics); patent CN117206437A (automated rebar-cage production line); Combination 1 PC-K1F Mesh Segregation (element 3). Steps marked “inferred” are reasoned from these sources.']
+ src:['资料来源：WeiBuild Intelligent Rebar Production System（第 19–22 页：柱自动组装线、现场照片、柱组装示意）；Combination 1 PC-K1F Mesh Segregation（构件 3）。标注“推测”的动作为根据资料推断。','Sources: WeiBuild Intelligent Rebar Production System (pp.19–22: Automatic Column Assembly Line, site photos, column assembly schematics); Combination 1 PC-K1F Mesh Segregation (element 3). Steps marked “inferred” are reasoned from these sources.']
 };
 const PRESETS={
   col:{k:'col',name:'3A 柱笼',L:3.9,W:0.19,H:1.05,s:100,d:0.025,cl:3,src:'Section 2 / 构件 3：图纸笼长 2330，此处默认按 3.9 m 演示（可调），H25 主筋 18 根（两面各 9 根，面间距 150），每层 1 个 H8 外箍(19) + 3 个 H8 C 形拉钩(20)，@100；立式绑扎，截面约 190 × 1050（估计）',srcEn:'Section 2 / element 3: drawing cage length 2330, shown here at 3.9 m by default (adjustable); 18 H25 main bars (9 per face, faces 150 apart); each level has 1 H8 outer link (19) + 3 H8 C-links (20) @100; tied upright, section approx. 190 × 1050 (estimate)'},
@@ -181,8 +181,8 @@ const PRESETS={
 const ST=[
  {n:'S1',t:'纵筋上料',te:'Straight bar loading',d:'纵筋经水平缓存进入两层竖向缓存（外层高、内层低）。外层斜撑较短，把纵筋放到内层斜撑的起点；内层斜撑根部铰接，下方的气缸支撑伸长时斜撑变平，纵筋滚到远端喂料架，缩短时斜撑变陡，纵筋落到近端喂料架（分料方式为推测）。两组喂料架高度固定，只沿底座横移对准笼的两个面，由滚轮把纵筋沿长度方向推出；纵筋尾端离开喂料架后，由绑扎工位入口的带动力导向滚轮接力推到端档。',de:'Bars run along the horizontal buffer into a two-layer vertical buffer, the outer layer taller than the inner. The outer layer’s short brace drops its bars at the head of the inner brace. The inner brace is hinged at its root and rests on a pneumatic strut: when the strut extends, the brace flattens and the bar rolls on to the far feeder rack; when it shortens, the brace steepens and the bar drops on the near one (this distributing role is inferred). Both racks stay at one height and only traverse on their base to line up with the two faces of the cage. Their rollers push each bar out lengthwise, and once its tail leaves the rack the powered guide rollers at the tie-station entrance carry it on to the end stop.'},
  {n:'S2',t:'箍筋预组装',te:'Hoop pre-assembly',d:'机器人把外箍和 3 个 C 形拉钩放上焊台，点焊成组合箍，放入成品料仓。',de:'A robot places an outer link and three C-links on the welding table, spot-welds them into a combined hoop and stacks it in the finished bin.'},
- {n:'S3',t:'箍筋上料',te:'Hoop loading',d:'S3 只占一跨，S2 就在它旁边，与它对齐。机械手在横移托架台的侧位，把组合箍按间距竖直插入梳齿托架，与 S4 绑扎同时进行。托架装满后横移到地轨上方，穿梭小车从下方升起，托着整排箍筋送进 S4。绑扎完成后，小车把成品笼运回同一跨，由门架葫芦吊起交给车间行吊，这一跨随即空出（托架横移与交接方式为推测）。',de:'S3 takes a single bay, with S2 right beside it. At the side position of the transfer stand, a robot stands the combined hoops in the comb pallet at link spacing while S4 ties the current cage. The full pallet then slides across over the floor rail, and the shuttle rises under it and carries the row of hoops into S4. After tying, the shuttle brings the finished cage back into the same bay, where the gantry hoists lift it for the workshop crane, leaving the bay clear again (the transfer and hand-over are inferred).'},
- {n:'S4',t:'绑扎工位',te:'Tie station',d:'底部固定槽从托架上接住整排箍筋，并随滑移机构逐层升降，使正在穿筋的一层始终对准固定高度的喂料架（专利 [0077]）。纵筋逐层穿入并由端部挡停定位；顶部红色龙门导轨上的绑扎小车（每侧至少 4 台，按间距随笼长增加）沿笼长移动，放下竖向伸缩杆、伸入枪臂，逐点绑扎（或焊接），形式参照手册 p.21 照片。',de:'The bottom trough takes the row of hoops off the pallet and steps up or down on the slide mechanism, so the layer being threaded always lines up with the fixed-height feeder racks (patent [0077]). Bars are threaded layer by layer against the end stop. Tying carriages on the red overhead gantry rails, at least four per side and more as the cage gets longer, travel along the cage; each lowers a telescopic mast and reaches in with its gun arm to tie (or weld) every crossing, following the brochure p.21 photo.'}
+ {n:'S3',t:'箍筋上料',te:'Hoop loading',d:'箍筋上料工位只占一跨，箍筋预组装工位就在它旁边，与它对齐。机械手在横移托架台的侧位，把组合箍按间距竖直插入梳齿托架，与绑扎同时进行。托架装满后横移到地轨上方，穿梭小车从下方升起，托着整排箍筋送进绑扎工位。绑扎完成后，小车把成品笼运回同一跨，由门架葫芦吊起交给车间行吊，这一跨随即空出（托架横移与交接方式为推测）。',de:'Hoop loading takes a single bay, with hoop pre-assembly right beside it. At the side position of the transfer stand, a robot stands the combined hoops in the comb pallet at link spacing while the tie station ties the current cage. The full pallet then slides across over the floor rail, and the shuttle rises under it and carries the row of hoops into the tie station. After tying, the shuttle brings the finished cage back into the same bay, where the gantry hoists lift it for the workshop crane, leaving the bay clear again (the transfer and hand-over are inferred).'},
+ {n:'S4',t:'绑扎工位',te:'Tie station',d:'底部固定槽从托架上接住整排箍筋，并随滑移机构逐层升降，使正在穿筋的一层始终对准固定高度的喂料架。纵筋逐层穿入并由端部挡停定位；顶部红色龙门导轨上的绑扎小车（每侧至少 4 台，按间距随笼长增加）沿笼长移动，放下竖向伸缩杆、伸入枪臂，逐点绑扎（或焊接），形式参照手册 p.21 照片。',de:'The bottom trough takes the row of hoops off the pallet and steps up or down on the slide mechanism, so the layer being threaded always lines up with the fixed-height feeder racks. Bars are threaded layer by layer against the end stop. Tying carriages on the red overhead gantry rails, at least four per side and more as the cage gets longer, travel along the cage; each lowers a telescopic mast and reaches in with its gun arm to tie (or weld) every crossing, following the brochure p.21 photo.'}
 ];
 function renderStatic(){
 document.querySelectorAll('[data-i18n]').forEach(el=>{const d=D[el.dataset.i18n];if(d)el.textContent=d[LANG==='en'?1:0]});
@@ -208,9 +208,9 @@ const sun=new THREE.DirectionalLight(0xffffff,0.85);sun.position.set(-12,22,14);
 Object.assign(sun.shadow.camera,{left:-30,right:30,top:20,bottom:-20,far:80});scene.add(sun);scene.add(sun.target);
 const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:0.7,metalness:0.2},o));
 const mat={pink:M(0xd6408a,{roughness:0.45}),white:M(0xe9eaec,{roughness:0.6,metalness:0}),clink:M(0xd08a3a,{metalness:0.5,roughness:0.5}),frame:M(0x8d959d,{metalness:0.35,roughness:0.55}),yel:M(0xc8352e,{roughness:0.5}),rob:M(0x2e4f9e,{roughness:0.45,metalness:0.3}),fence:M(0xb7bec6,{transparent:true,opacity:0.32,depthWrite:false}),post:M(0xf2b705,{roughness:0.5}),rust:M(0xa8502a,{roughness:0.55,metalness:0.5}),hoop:M(0x7e4a2e,{metalness:0.5}),steel:M(0x9aa1a8,{metalness:0.6,roughness:0.4}),floor:M(0xcfccc4,{roughness:1,metalness:0}),box:M(0x6e7880),tie:M(0xe8452c,{emissive:0x551100}),cart:M(0x2f6f8f)};
-/* ---------- parts (patent reference numerals, fig.1–12) ---------- */
+/* ---------- parts (component numerals) ---------- */
 const PARTS=[
- ['111',0,'原料仓','弧形截面料槽，中间低、两侧高，两端开口（专利图 2）；内侧立柱为伸缩杆，缩短时内侧边下降，料仓向内翻转，把纵筋倒到水平缓存上（翻转为推测；上料方式专利未说明）','Raw-bar bin','Trough with a curved section, low in the middle and rising on both sides, open at the ends (patent Fig. 2); the inner post is telescopic: as it shortens, the inner edge drops and the bin tips inward to pour the bars onto the horizontal buffer (tipping inferred; the patent does not say how it is loaded)',.5],
+ ['111',0,'原料仓','弧形截面料槽，中间低、两侧高，两端开口；内侧立柱为伸缩杆，缩短时内侧边下降，料仓向内翻转，把纵筋倒到水平缓存上（翻转为推测）','Raw-bar bin','Trough with a curved section, low in the middle and rising on both sides, open at the ends; the inner post is telescopic: as it shortens, the inner edge drops and the bin tips inward to pour the bars onto the horizontal buffer (tipping inferred)',.5],
  ['112',0,'水平缓存','带台阶的水平梁，把纵筋逐根横向送到两层竖向缓存的底部','Horizontal buffer','Stepped horizontal beams move the bars one by one across to the foot of the two-layer vertical buffer',.22],
  ['113',0,'竖向缓存（两层）','外层较高、内层较低的竖向链式缓存，链上的钩槽把纵筋逐根提起（手册 p.21）','Vertical buffer (two layers)','Chain columns, the outer layer taller than the inner; hooks on the chains lift the bars one by one (brochure p.21)',.5],
  ['123',0,'导向斜撑','外层斜撑较短，止于内层斜撑的起点；内层斜撑根部铰接，由下方的气动支撑改变倾角，把两层的纵筋分送两组喂料架（手册 p.21）','Guide braces','The outer layer’s brace is short and ends at the head of the inner brace; the inner brace is hinged at its root, and the pneumatic strut beneath it changes its angle to send the bars of both layers to the two feeder racks (brochure p.21)',.5],
@@ -220,26 +220,26 @@ const PARTS=[
  ['122',0,'驱动滚轮','喂料架上的电机滚轮，沿长度方向推出纵筋；纵筋尾端离开喂料架后由导向滚轮 311 接力','Drive rollers','Motor rollers on the racks push each bar out lengthwise; once its tail leaves the rack the guide rollers 311 take over',.6],
  ['21',1,'电焊组件','焊台 + C 形点焊机，滑动焊头把 3 个 C 形拉钩点焊到外箍上，成为组合箍','Welding unit','Welding table + C-frame spot welder; the sliding head welds 3 C-links onto the outer link to make a combined hoop',.3],
  ['22',1,'转运机器人','六轴机器人：外箍上焊台 → C 形拉钩上焊台 → 成品组合箍放入料仓','Transfer robot','Six-axis robot: outer link onto the table → C-links onto the table → finished combined hoop into the bin',.5],
- ['23',1,'箍筋料仓','外箍、C 形拉钩、组合箍成品三类料仓；成品送往 S3 箍筋盒 323','Hoop bins','Bins for outer links, C-links and finished combined hoops; finished hoops go to hoop box 323 at S3',.5],
+ ['23',1,'箍筋料仓','外箍、C 形拉钩、组合箍成品三类料仓；成品送往箍筋盒 323','Hoop bins','Bins for outer links, C-links and finished combined hoops; finished hoops go to hoop box 323 at the hoop-loading station',.5],
  ['W1',1,'安全围栏','机器人工作站围栏（WeiBuild 手册 p.19），朝生产线一侧开口','Safety fence','Robot-cell fence (WeiBuild brochure p.19), open on the side facing the line',.5],
  ['W2',2,'梳齿托架','可搬运的托架，梳齿按箍筋间距把组合箍竖直排成一列（手册 p.19「Hoops loading」）','Comb pallet','Movable pallet whose comb stands the combined hoops upright in a row at link spacing (brochure p.19, “Hoops loading”)',.5],
  ['W4',2,'横移托架台','位于门架这一跨，横跨地轨：托架在侧位装箍，装满后横移到地轨上方由小车托起；小车从两组支座之间穿过（推测）','Transfer stand','In the gantry bay, across the floor rail: the pallet is loaded at the side position, then slides over the rail for the shuttle to lift; the shuttle passes between the supports (inferred)',0.5],
- ['41',2,'穿梭小车','带升降台面；在门架这一跨托起装满的托架送进 S4，绑扎后把成品笼运回同一跨','Shuttle cart','Has a lifting deck; it lifts the full pallet in the gantry bay and carries it into S4, then brings the finished cage back to the same bay',0.5],
- ['42',2,'地轨','沿生产线纵向贯穿 S4 与 S3','Floor rail','Runs along the line through S4 and S3',.92],
- ['43',2,'门架吊','横跨横移托架台的门架 + 2 台电动葫芦，把成品笼从小车上吊起，交给车间行吊（专利 [0079]）','Gantry hoist','Portal over the transfer stand with 2 electric hoists; lifts the finished cage off the shuttle and hands it to the workshop crane (patent [0079])',0.92],
+ ['41',2,'穿梭小车','带升降台面；在门架这一跨托起装满的托架送进绑扎工位，绑扎后把成品笼运回同一跨','Shuttle cart','Has a lifting deck; it lifts the full pallet in the gantry bay and carries it into the tie station, then brings the finished cage back to the same bay',0.5],
+ ['42',2,'地轨','沿生产线纵向贯穿绑扎与箍筋上料工位','Floor rail','Runs along the line through the tie and hoop-loading stations',.92],
+ ['43',2,'门架吊','横跨横移托架台的门架 + 2 台电动葫芦，把成品笼从小车上吊起，交给车间行吊','Gantry hoist','Portal over the transfer stand with 2 electric hoists; lifts the finished cage off the shuttle and hands it to the workshop crane',0.92],
  ['321',2,'放箍滑轨','与托架台侧位平行的落地导轨','Hoop-placing rail','Floor rail alongside the side position of the transfer stand',0.85],
- ['322',2,'放箍机械手','六轴机器人，从箍筋盒取组合箍，竖直插入梳齿托架（与 S4 绑扎并行）','Hoop-placing robot','Six-axis robot that takes combined hoops from the box and stands them in the comb pallet, in parallel with tying at S4',.5],
- ['323',2,'箍筋盒','与机械手同车的倾斜料斗，存放 S2 送来的组合箍','Hoop box','Tilted hopper on the robot carriage holding combined hoops from S2',.5],
+ ['322',2,'放箍机械手','六轴机器人，从箍筋盒取组合箍，竖直插入梳齿托架（与绑扎并行）','Hoop-placing robot','Six-axis robot that takes combined hoops from the box and stands them in the comb pallet, in parallel with tying',.5],
+ ['323',2,'箍筋盒','与机械手同车的倾斜料斗，存放预组装工位送来的组合箍','Hoop box','Tilted hopper on the robot carriage holding combined hoops from hoop pre-assembly',.5],
  ['35',3,'绑扎支撑架','两端门架立柱 + 顶部大跨度纵梁','Tying support frame','Portal columns at both ends with long-span top girders',.03],
  ['312',3,'穿纵筋支架','两侧对称两排，沿顶部横轨左右移动','Threading carriage','Two symmetric rows traversing on the top rails',.42],
- ['311',3,'导向滚轮','带动力的伸缩吊杆滚轮，与喂料滚轮同高（专利 [0075]）；入口一组先承接纵筋，笼内各组接力推到端档','Guide rollers','Powered rollers on telescopic hangers, level with the feeder rollers (patent [0075]); the entrance set takes each bar first and the sets inside the cage carry it on to the end stop',.58],
+ ['311',3,'导向滚轮','带动力的伸缩吊杆滚轮，与喂料滚轮同高；入口一组先承接纵筋，笼内各组接力推到端档','Guide rollers','Powered rollers on telescopic hangers, level with the feeder rollers; the entrance set takes each bar first and the sets inside the cage carry it on to the end stop',.58],
  ['313',3,'端部挡停','随穿筋支架移动，使纵筋停在绑扎位置','End stop','Moves with the threading carriage and stops the bar at the tying position',.5],
  ['332',3,'底部固定槽','两侧纵梁 + 每道箍一组卡爪，从梳齿托架上接住整排箍筋','Bottom trough','Side girders plus one set of fingers per hoop; takes the whole row of hoops off the comb pallet',.14],
- ['333',3,'滑移机构','两端 U 形横梁沿立柱升降：接箍后逐层升降钢筋笼，使正在穿筋的一层对准喂料架（专利 [0077]）','Slide mechanism','U cross-beams at both ends move the cage up or down, layer by layer, so the layer being threaded lines up with the feeder racks (patent [0077])',.98],
+ ['333',3,'滑移机构','两端 U 形横梁沿立柱升降：接箍后逐层升降钢筋笼，使正在穿筋的一层对准喂料架','Slide mechanism','U cross-beams at both ends move the cage up or down, layer by layer, so the layer being threaded lines up with the feeder racks',.98],
  ['334',3,'导向机构','两侧水平梯形框架，侧向固定槽沿其内外移动','Guide mechanism','Horizontal ladder frames on both sides guiding the side clamps in and out',.72],
  ['343',3,'侧向固定槽','梳齿条，绑扎时从两侧夹住钢筋笼','Side clamp','Comb bars that clamp the cage from both sides during tying',.3],
  ['344',3,'绑扎枪支架','两侧纵向框架，沿立柱随笼升降，承载 334 和 343','Tying-gun carrier','Longitudinal frames on both sides that move up and down with the cage, carrying 334 and 343',0.92],
- ['341',3,'绑扎小车','顶部红色龙门导轨上的小车，按约 0.5 m 间距布置、每侧至少 4 台（笼越长台数越多），沿笼长进给；竖向伸缩杆下降到正在绑扎的一层（手册 p.21 照片；专利 [0076]）','Tying carriage','Carriages on the red overhead gantry rails, spaced about 0.5 m apart with at least four per side (more for longer cages), feeding along the cage; each lowers a vertical telescopic mast to the layer being tied (brochure p.21 photo; patent [0076])',0.85],
+ ['341',3,'绑扎小车','顶部红色龙门导轨上的小车，按约 0.5 m 间距布置、每侧至少 4 台（笼越长台数越多），沿笼长进给；竖向伸缩杆下降到正在绑扎的一层（手册 p.21 照片）','Tying carriage','Carriages on the red overhead gantry rails, spaced about 0.5 m apart with at least four per side (more for longer cages), feeding along the cage; each lowers a vertical telescopic mast to the layer being tied (brochure p.21 photo)',0.85],
  ['342',3,'自动绑扎枪','伸缩杆下端的横向枪臂伸入笼内，在每个交叉点绑扎（也可换成焊枪）','Automatic tying gun','A gun arm at the foot of the mast reaches into the cage and ties each crossing (a welding gun can be fitted instead)',0.5],
  ['cage',3,'柱钢筋笼（产品）','18 根 H25 纵筋 + 每层 1 个外箍和 3 个 C 形拉钩，立式绑扎','Column cage (product)','18 H25 bars + 1 outer link and 3 C-links per level, tied upright',.5]
 ].map(([id,st,name,desc,en,ed,ax])=>({id,st,name,desc,en,ed,ax}));
@@ -283,9 +283,9 @@ function build(){
   const SP=FL+1.4+L/2,GA=SP-(L/2+0.7),GB=SP+(L/2+0.7),XEND=GB+0.5,ZS=-2.0;
   const nh=Math.floor(L/sp)+1,xs=[...Array(nh)].map((_,i)=>0.05+i*(L-0.1)/(nh-1)),m4=new THREE.Matrix4(),q=new THREE.Quaternion();
   const BO=barsFor(S);Object.assign(G,{c0,L,W,H,FL,HW,M1,BO,xs,SP,ZS});
-  /* ===== S1 straight bar loading (patent Fig.2 + brochure p.21): horizontal buffer → two-layer vertical buffer → guide braces → two fixed-height feeder racks ===== */
+  /* ===== S1 straight bar loading (brochure p.21): horizontal buffer → two-layer vertical buffer → guide braces → two fixed-height feeder racks ===== */
   const s1=grp(root,0),n1=Math.max(4,Math.round(LB/1.2)),xi=i=>X1+i*LB/n1;
-  /* 111 raw-bar bin (patent Fig.2): a fixed open trough with a curved (arc) section, low in the middle, both sides rising; ends left open */
+  /* 111 raw-bar bin: a fixed open trough with a curved (arc) section, low in the middle, both sides rising; ends left open */
   CP='111';{const zc=-3.6,yb=1.0,Rr=0.42,A=1.05,N=12,PV=V(0,yb+Rr*(1-Math.cos(A)),zc+Rr*Math.sin(A)),g=grp(s1);g.position.copy(PV);
     const pt=k=>{const a=-A+2*A*k/N;return V(MB,yb+Rr*(1-Math.cos(a))-PV.y,zc+Rr*Math.sin(a)-PV.z)};
     for(let k=0;k<N;k++)seg(box(g,LB,1,0.025,mat.yel,0,0,0),pt(k),pt(k+1));
@@ -438,7 +438,7 @@ function build(){
 }
 function drawStats(){const l=tr(['道箍筋','根纵筋','个绑扎点','产线总长'],['links','longitudinal bars','tie points','line length']);$('stats').innerHTML=G.stat.map((b,i)=>`<div><b>${b}</b><span>${l[i]}</span></div>`).join('')}
 /* ---------- process timeline: one cycle = 3 phases; S2 runs continuously and S3 loads the next hoops while S4 ties ---------- */
-const PHN=['送箍入站','S4 绑扎 + S3 装箍','出笼吊运'],PHN_EN=['Hoops into S4','Tie at S4 + load hoops at S3','Cage out & lift'];
+const PHN=['送箍入站','绑扎 + 并行装箍','出笼吊运'],PHN_EN=['Hoops into the tie station','Tie + load next hoops in parallel','Cage out & lift'];
 let phase=0,t0=0,gt=0,ft=0,playing=true,spd=1,sel=3;
 const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ease=v=>v<.5?2*v*v:1-(-2*v+2)**2/2,lerp=(a,b,u)=>a+(b-a)*u,seg01=(u,a,b)=>ease(cl((u-a)/(b-a)));
 const STEP=4.4,dur=ph=>[11,Math.max(G.steps.length*STEP,14),10][ph];
@@ -460,7 +460,7 @@ function update(dt){
     open=p<0.5;hoops=p<0.5?0:nh;pal=p<0.5?nh:0;cageY=trY;cageVis=p>=0.5;
     txt=p<0.1?tr('装满组合箍的梳齿托架沿横移导轨，从侧位移到地轨上方','The comb pallet full of combined hoops slides along the transfer rails from the side position to above the floor rail')
       :p<0.16?tr('穿梭小车在托架下升起台面，托起托架','The shuttle raises its deck under the pallet and lifts it')
-      :p<0.4?tr('小车载着整排箍筋驶入 S4','The shuttle carries the row of hoops into S4')
+      :p<0.4?tr('小车载着整排箍筋驶入绑扎工位','The shuttle carries the row of hoops into the tie station')
       :p<0.5?tr('底部固定槽张开卡爪下降，套住箍筋','The bottom trough lowers around the hoops with its fingers open')
       :p<0.6?tr('卡爪合拢接住整排箍筋；小车台面下降，梳齿托架脱开','The fingers close on the row of hoops; the shuttle lowers its deck and the comb pallet drops clear')
       :p<0.72?tr('滑移机构把箍筋抬到第 1 层纵筋的穿筋高度','The slide mechanism raises the hoops so the first bar layer lines up with the feeder racks')
@@ -495,9 +495,9 @@ function update(dt){
     pal=lp>=1?nh:uu>=0.5?i1:i0;carX=uu>0.55?lerp(rxc(xg),rxc(xn),seg01(uu,0.55,1)):rxc(xg);
     vP.set(carX-0.6,0.85,G.zr);vH.set(xg,HB0+H/2,ZS);
     if(lp<1){if(uu<0.45)vT.lerpVectors(vP,vH,ease(uu/0.45));else if(uu<0.55)vT.copy(vH);else vT.lerpVectors(vH,vP,seg01(uu,0.55,1));carry=uu<0.5}else vT.copy(vP);
-    const s4=pp>=1?tr('S4 本根笼已绑完，等待出笼','S4 has finished this cage and waits to discharge it')
-      :(LANG==='en'?`S4 layer ${k+1}/${ns}: `:`S4 第 ${k+1}/${ns} 层：`)+(u<0.12&&k>0?tr('滑移机构移到这一层；','the slide mechanism moves to this layer; ',):'')+tr('远端喂料架 ','far rack ')+(hold?tr('停在穿筋位，等近端架穿完再一起退回；这一面夹紧、绑扎','holds at its threading position until the near rack has threaded, then both return; this face is clamped and tied'):stt(rs[1]))+(rs[0]!==null?tr('　近端喂料架 ','　near rack ')+stt(rs[0]):'')+(ext>0&&ext<1?tr('（气缸调整斜撑角度）',' (strut trimming the brace angle)'):'');
-    txt=LANG==='en'?`${s4} ‖ S3 in parallel: the robot has loaded ${pal}/${nh} hoops for the next cage`:`${s4}　‖　S3 并行：机械手已为下一根笼装 ${pal}/${nh} 道箍`;
+    const s4=pp>=1?tr('绑扎工位本根笼已绑完，等待出笼','The tie station has finished this cage and waits to discharge it')
+      :(LANG==='en'?`Layer ${k+1}/${ns}: `:`第 ${k+1}/${ns} 层：`)+(u<0.12&&k>0?tr('滑移机构移到这一层；','the slide mechanism moves to this layer; ',):'')+tr('远端喂料架 ','far rack ')+(hold?tr('停在穿筋位，等近端架穿完再一起退回；这一面夹紧、绑扎','holds at its threading position until the near rack has threaded, then both return; this face is clamped and tied'):stt(rs[1]))+(rs[0]!==null?tr('　近端喂料架 ','　near rack ')+stt(rs[0]):'')+(ext>0&&ext<1?tr('（气缸调整斜撑角度）',' (strut trimming the brace angle)'):'');
+    txt=LANG==='en'?`${s4} ‖ Hoop loading in parallel: the robot has loaded ${pal}/${nh} hoops for the next cage`:`${s4}　‖　箍筋上料并行：机械手已为下一根笼装 ${pal}/${nh} 道箍`;
   }else{
     ties=G.tm.count;fed=nb;pal=nh;
     trY=p<0.15?lerp(CYN,TRL,seg01(p,0,0.15)):p<0.45?TRL:p<0.6?lerp(TRL,CGB,seg01(p,0.45,0.6)):p<0.68?lerp(CGB,TH,seg01(p,0.6,0.68)):TH;G.trS=trY;
@@ -508,12 +508,12 @@ function update(dt){
     else{cageX=SP-L/2;const c=seg01(p,0.91,0.985);cageY=lerp(CGB,HANG,seg01(p,0.84,0.9))+c*0.8;cageZ=c*3.6;cageVis=p<0.985}
     hook=p<0.8?null:p<0.84?lerp(3.3,CGB+H+0.02,seg01(p,0.8,0.84)):p<0.91?cageY+H+0.02:null;
     txt=p<0.15?tr('绑扎小车升起，滑移机构把成品笼抬高，让出小车通道','The tying carriages rise and the slide mechanism lifts the finished cage to clear the way for the shuttle')
-      :p<0.4?tr('穿梭小车（台面放低）驶入 S4；托架此时在侧位装箍，地轨是空的','With its deck down, the shuttle drives into S4; the pallet is at the side position, so the rail is clear')
+      :p<0.4?tr('穿梭小车（台面放低）驶入绑扎工位；托架此时在侧位装箍，地轨是空的','With its deck down, the shuttle drives into the tie station; the pallet is at the side position, so the rail is clear')
       :p<0.6?tr('小车台面升起，固定槽把成品笼放到台面上','The shuttle raises its deck and the trough sets the finished cage down on it')
       :p<0.68?tr('卡爪外撤，固定槽升起让出通道','The fingers retract and the trough rises clear')
       :p<0.84?tr('小车把成品笼运回托架台这一跨','The shuttle carries the finished cage back into the transfer-stand bay')
       :p<0.91?tr('门架上的电动葫芦把成品笼吊离小车','The gantry hoists lift the cage off the shuttle')
-      :tr('车间行吊取走成品笼（专利 [0079]），这一跨空出，托架可以横移进来','The workshop crane takes the cage away (patent [0079]), clearing the bay for the pallet to slide in');
+      :tr('车间行吊取走成品笼，这一跨空出，托架可以横移进来','The workshop crane takes the cage away, clearing the bay for the pallet to slide in');
   }
   $('phase').textContent=LANG==='en'?`${phase+1}/3 ${PHN_EN[phase]}: ${txt}`:`${phase+1}/3 ${PHN[phase]}：${txt}`;$('prog').style.width=(p*100).toFixed(1)+'%';
   G.cart.position.x=cartX;G.deck.position.y=deck*0.07;G.pal.position.set(palX,phase===0?deck*DY:0,palZ);
@@ -566,8 +566,8 @@ function isolate(id){if(iso===id){iso=null;applyIso();return}iso=id;sel=PI[id].s
   const b=partBox(id),c=b.getCenter(new THREE.Vector3()),r=Math.max(2.2,b.getSize(new THREE.Vector3()).length()*0.75),dir=cam.position.clone().sub(ctl.target).normalize();
   fly={a:cam.position.clone(),b:c.clone().add(dir.multiplyScalar(r/Math.tan(THREE.MathUtils.degToRad(cam.fov/2))*0.9)),ta:ctl.target.clone(),tb:c,t:0}}
 function drawInfo(){const s=ST[sel],ps=PARTS.filter(p=>p.st===sel);
-  $('info').innerHTML=`<h3>${s.n} ${tr(s.t,s.te)}</h3><p class="small" style="margin:0 0 10px">${tr(s.d,s.de)}</p><p class="small mut">${tr(S.src,S.srcEn)}</p>`;
-  tags.innerHTML=ST.map((s,i)=>`<button class="tag${i===sel?' on':''}" data-i="${i}">${s.n} ${tr(s.t,s.te)}</button>`).join('');
+  $('info').innerHTML=`<h3>${tr(s.t,s.te)}</h3><p class="small" style="margin:0 0 10px">${tr(s.d,s.de)}</p><p class="small mut">${tr(S.src,S.srcEn)}</p>`;
+  tags.innerHTML=ST.map((s,i)=>`<button class="tag${i===sel?' on':''}" data-i="${i}">${tr(s.t,s.te)}</button>`).join('');
   cos.innerHTML='';leads.innerHTML=''}
 let fly=null,fitted=0;
 function focus(i,instant){sel=i;fitted=9;if(iso&&PI[iso].st!==i)iso=null;applyIso();const f=G.focus[i],tgt=new THREE.Vector3(...f),span=i===0?G.L+5.5:i===2?G.L+5.5:i===3?G.L+3.5:7;
@@ -606,7 +606,7 @@ const EXP={'111':[0,1.4,-1.6],'112':[0,0.4,-1.1],'113':[0,0.9,-0.6],'123':[0,1.8
  '21':[-1.0,0.5,0.6],'22':[0.3,1.3,-0.4],'23':[1.1,0,0.2],'W1':[0,2.4,-0.6],
  '42':[0,0,0],'41':[0,0.5,0],'W4':[0,0.2,0],'W2':[0,1.3,0],'43':[0,0.9,1.8],'321':[0,0,-0.8],'322':[0,1.0,-1.4],'323':[0,2.0,-1.4],
  '35':[0,0,1.6,1],'312':[0,2.4,0],'311':[0,1.5,0.5,1],'313':[1.2,1.5,0.5,1],'332':[0,-0.3,0.7,1],'333':[0,-1.2,0],'334':[0,0.4,1.4,1],'343':[0,0.4,0.7,1],'344':[0,0.4,2.2,1],'341':[0,1.1,0.9,1],'342':[0,0.5,0.5,1]};
-const exTabs=()=>ST.map((s,i)=>`${s.n} ${tr(s.t,s.te)}`);
+const exTabs=()=>ST.map((s,i)=>`${tr(s.t,s.te)}`);
 const EDIM=new THREE.MeshBasicMaterial({color:0x8a9099,transparent:true,opacity:0.1,depthWrite:false});
 const _m=new THREE.Matrix4(),_v=new THREE.Vector3(),_b=new THREE.Box3(),_b2=new THREE.Box3();
 const isVis=o=>{for(;o;o=o.parent)if(!o.visible)return false;return true};
